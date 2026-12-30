@@ -3,9 +3,6 @@ on: pull_request
 permissions:
   contents: read
   pull-requests: write
-env:
-  # A build of the action's branch, in a release of this repository.
-  WIREMAP_BASE_URL: https://github.com/ghostdogpr/wiremap-action-test/releases
 jobs:
   wiremap:
     runs-on: ubuntu-latest
@@ -13,4 +10,4 @@ jobs:
       - uses: actions/checkout@v6
         with:
           fetch-depth: 2
-      - uses: ghostdogpr/wiremap@base-git-ref
+      - uses: ghostdogpr/wiremap@v0.2.0
