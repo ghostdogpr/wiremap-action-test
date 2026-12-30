@@ -2,7 +2,7 @@ name: Wiremap
 on: pull_request
 permissions:
   contents: read
-  pull-requests: write
+  pull-requests: read
 env:
   # A build of the action's branch, in a release of this repository.
   WIREMAP_BASE_URL: https://github.com/ghostdogpr/wiremap-action-test/releases
