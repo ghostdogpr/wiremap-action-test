@@ -1,6 +1,7 @@
 service orders {
   at compose.yaml | orders:
   on go at orders/go.mod | go 1.22
+  call carrier.example.com at orders/main.go | ship("https://carrier.example.com")
   write orders-db at orders/main.go | openDatabase("orders-db")
 }
 store orders-db {

@@ -1,4 +1,6 @@
 service orders on go {
+  call carrier.example.com
   write orders-db
 }
 store orders-db on postgres
+external carrier.example.com outside
