@@ -1,6 +1,7 @@
 service orders {
   at compose.yaml | orders:
   on go at orders/go.mod | go 1.22
+  call payments.example.com at orders/main.go | charge("https://payments.example.com")
   write orders-db at orders/main.go | openDatabase("orders-db")
   publish order-placed at orders/main.go | publish("order-placed")
 }

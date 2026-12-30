@@ -1,6 +1,8 @@
 service orders on go {
+  call payments.example.com
   write orders-db
   publish order-placed
 }
 store orders-db on postgres
 channel order-placed on kafka
+external payments.example.com outside
