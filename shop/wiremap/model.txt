@@ -1,4 +1,6 @@
 service orders on go {
   write orders-db
+  publish order-placed
 }
 store orders-db on postgres
+channel order-placed on kafka
