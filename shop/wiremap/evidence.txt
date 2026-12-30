@@ -1,0 +1,9 @@
+service orders {
+  at compose.yaml | orders:
+  on go at orders/go.mod | go 1.22
+  write orders-db at orders/main.go | openDatabase("orders-db")
+}
+store orders-db {
+  at compose.yaml | orders-db:
+  on postgres at compose.yaml | image: postgres:16
+}

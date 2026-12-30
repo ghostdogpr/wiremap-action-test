@@ -1,0 +1,4 @@
+service orders on go {
+  write orders-db
+}
+store orders-db on postgres
