@@ -3,3 +3,5 @@ services:
     build: orders
   orders-db:
     image: postgres:16
+  kafka:
+    image: apache/kafka:3.9.0
